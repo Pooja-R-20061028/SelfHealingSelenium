@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Execution Report - AI Self-Healing Selenium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: #1e293b; padding: 2rem; }
+        .report-header { background: #0f172a; color: #fff; padding: 2rem; border-radius: 1rem; margin-bottom: 2rem; }
+        .card-custom { background: #fff; border-radius: 1rem; border: 1px solid #e2e8f0; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="report-header text-center">
+        <h2>AI-Powered Self-Healing Selenium Report</h2>
+        <p class="mb-0 text-info">Automated Test Suite Execution & AI Healing Diagnostics</p>
+    </div>
+
+    <div class="card-custom mb-4" th:if="${testRun != null}">
+        <h4>Suite Summary: <span th:text="${testRun.suiteName}">Core Suite</span></h4>
+        <p class="mb-1"><strong>Status:</strong> <span th:text="${testRun.status}">PASSED</span></p>
+        <p class="mb-1"><strong>Total Tests:</strong> <span th:text="${testRun.totalTests}">5</span> | <strong>Passed:</strong> <span class="text-success" th:text="${testRun.passedTests}">4</span> | <strong>Healed:</strong> <span class="text-primary" th:text="${testRun.healedTests}">1</span> | <strong>Failed:</strong> <span class="text-danger" th:text="${testRun.failedTests}">0</span></p>
+        <p class="mb-0"><strong>Duration:</strong> <span th:text="${testRun.durationMs}">1500</span> ms</p>
+    </div>
+
+    <div class="card-custom">
+        <h4 class="mb-3">Test Results</h4>
+        <table class="table table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Test Name</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Healing Status</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r : ${results}">
+                    <td th:text="${r.testName}">Login Test</td>
+                    <td th:text="${r.testCategory}">Auth</td>
+                    <td th:text="${r.status}">PASSED</td>
+                    <td th:text="${r.healingStatus}">NOT_REQUIRED</td>
+                    <td th:text="${r.durationMs} + ' ms'">250 ms</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

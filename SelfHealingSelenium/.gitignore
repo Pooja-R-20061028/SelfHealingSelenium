@@ -1,0 +1,29 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!target/classes
+!target/test-classes
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Dynamic screenshots & reports
+uploads/
+src/main/resources/static/screenshots/*
+!src/main/resources/static/screenshots/.gitkeep
+
+# Environment variables
+.env
+.env.local
